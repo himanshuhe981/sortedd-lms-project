@@ -182,7 +182,7 @@ export async function POST(req) {
       })
       .returning({ id: STUDY_MATERIAL_TABLE.id, courseLayout: STUDY_MATERIAL_TABLE.courseLayout });
 
-    console.log(" Saved to DB:", dbResult);
+    console.log(" Saved to DB...:", dbResult);
 
     // const result=await inngest.send({
     // name:'notes.generate',
