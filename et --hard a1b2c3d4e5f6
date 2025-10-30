@@ -1,0 +1,17 @@
+[33mcommit eed2a8456863287a7135930f8fbd9b94136a59bf[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: himanshuhe981 <techstryker1@gmail.com>
+Date:   Thu Oct 30 17:19:46 2025 +0530
+
+    working course outline generation and notes generation and save to database !--not display now(chapter 10)
+
+[33mcommit cf4bb6ed957f2276eb744dd880c85ef0de4b4637[m
+Author: himanshuhe981 <techstryker1@gmail.com>
+Date:   Thu Oct 30 17:06:20 2025 +0530
+
+    Initial commit of sortedd project
+
+[33mcommit 8ed26c1df78692087a27d27268b1c63475c7b1d8[m
+Author: himanshuhe981 <techstryker1@gmail.com>
+Date:   Mon Oct 27 21:46:02 2025 +0530
+
+    Initial commit from Create Next App
