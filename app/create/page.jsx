@@ -8,6 +8,7 @@ import { useUser } from '@clerk/nextjs';
 import axios from 'axios';
 import { Loader } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 
 function Create() {
   
@@ -43,6 +44,10 @@ function Create() {
     setLoading(false);
 
     router.replace('/dashboard');
+
+    //Toast Notification
+
+    toast("Your Course Is Generating, Click on Refresh after Sometime")
 
     console.log(result);
     

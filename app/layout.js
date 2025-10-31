@@ -4,6 +4,7 @@ import "./globals.css";
 import { Outfit } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import Provider from "@/app/provider";
+import { Toaster } from "@/components/ui/sonner";
 const outfit=Outfit({subsets:['latin']})
 
 export const metadata = {
@@ -20,7 +21,8 @@ export default function RootLayout({ children }) {
       >
         <Provider>
           {children}
-        </Provider>        
+        </Provider>
+        <Toaster></Toaster>       
       </body>
     </html>
     </ClerkProvider>
