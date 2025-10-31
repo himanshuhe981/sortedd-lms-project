@@ -448,6 +448,10 @@ export const GenerateNotes = inngest.createFunction(
       ### 📘 CHAPTER DETAILS
       - **Chapter Title:** ${chapter?.title}
       - **Chapter Summary:** ${chapter?.summary}
+      - **Chapter Emoji:** Generate **one single emoji** that best represents the *theme and subject* of this chapter.  
+        
+
+
       - **Estimated Study Time:** ${chapter?.estimated_time}
       - **Topics in this Chapter:**
       ${chapter?.topics?.map((t, i) => `${i + 1}. ${t}`).join("\n")}

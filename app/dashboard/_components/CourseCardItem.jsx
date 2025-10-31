@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import { RefreshCcw } from 'lucide-react'
+import Link from 'next/link'
 
 function CourseCardItem({course}) {
   return (
@@ -31,7 +32,7 @@ function CourseCardItem({course}) {
                 <h2 className='text-primary flex gap-2'>
                     <RefreshCcw className='h-4 w-4'></RefreshCcw>
                     Generating</h2>
-                :<Button>View</Button>
+                :<Link href={'/course/'+course?.courseId}><Button>View</Button></Link>
                 }
             </div>
         </div>

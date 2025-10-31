@@ -122,6 +122,16 @@ function buildPrompt(topic, category, difficulty) {
     "title": "String — concise professional title like 'Java for Interviews - Moderate Level'",
     "description": "String — a short 2-3 sentence overview of the course",
     "difficulty": "${difficulty}",
+    take these for refernces and you are free to geenrate your own emoji too:
+        - 💻 for programming or coding topics  
+        - 🧠 for theory-based or conceptual chapters  
+        - ⚙️ for engineering or technical mechanisms  
+        - 💡 for understanding and insights  
+        - 📊 for data or analysis  
+        - 🧪 for science or experiments  
+        - 🔍 for problem-solving  
+        - 🚀 for innovation or advanced content  
+        The emoji must be semantically relevant and appear before the chapter title in the generated HTML (e.g., <h2>💡 Introduction to Circuits</h2>).
     "estimated_total_time": "String — e.g. '12 hours'"
   },
   "chapters": [
@@ -129,6 +139,7 @@ function buildPrompt(topic, category, difficulty) {
       "title": "String — Chapter title",
       "summary": "String — short overview of the chapter",
       "estimated_time": "String — e.g. '90 minutes'",
+
       "topics": [
         "String — topic name 1",
         "String — topic name 2",
