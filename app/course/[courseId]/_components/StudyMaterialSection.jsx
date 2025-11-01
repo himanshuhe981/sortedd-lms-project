@@ -13,6 +13,7 @@ function StudyMaterialSection({courseId}) {
             desc:'Read notes to prepare it',
             icon:'/notes.png',
             path:'/notes',
+            type:'notes'
         
         },
         {
@@ -21,6 +22,7 @@ function StudyMaterialSection({courseId}) {
             desc:'Flashcard help to remember the concepts',
             icon:'/flashcard.png',
             path:'/flashcards',
+            type:'flashcard'
         
         },{
         
@@ -28,6 +30,7 @@ function StudyMaterialSection({courseId}) {
             desc:'Great way to test your knowledge',
             icon:'/quiz.png',
             path:'/quiz',
+            type:'quiz'
         
         },{
         
@@ -35,6 +38,7 @@ function StudyMaterialSection({courseId}) {
             desc:'Help to practice your learning',
             icon:'/qa.png',
             path:'/qa',
+            type:'qa'
         
         }
 ]
@@ -63,7 +67,7 @@ function StudyMaterialSection({courseId}) {
 
         <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
             {MaterialList.map((item,index)=>(
-                <MaterialCardItem key={index}  item={item}></MaterialCardItem>
+                <MaterialCardItem key={index}  item={item} studyTypeContent={studyTypeContent} ></MaterialCardItem>
             ))}
         </div>
 
