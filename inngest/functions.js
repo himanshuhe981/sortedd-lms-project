@@ -418,7 +418,7 @@ export const GenerateNotes = inngest.createFunction(
       await db
         .update(STUDY_MATERIAL_TABLE)
         .set({ status: "Ready" })
-        .where(eq(STUDY_MATERIAL_TABLE.id, courseId));
+        .where(eq(STUDY_MATERIAL_TABLE.courseId, courseId));//|-----yahape change(.id->courseId)
       return { message: "All chapters already have notes." };
     }
 
@@ -518,7 +518,7 @@ export const GenerateNotes = inngest.createFunction(
       });
 
       await db.insert(CHAPTER_NOTES_TABLE).values({
-        courseId,
+        courseId:courseId,//---yaha pe change kiya maine(phle->courseId,)
         chapterId: i + 1,
         notes: aiResponse,
       });
@@ -531,7 +531,7 @@ export const GenerateNotes = inngest.createFunction(
       await db
         .update(STUDY_MATERIAL_TABLE)
         .set({ status: "Ready" })
-        .where(eq(STUDY_MATERIAL_TABLE.id, courseId));
+        .where(eq(STUDY_MATERIAL_TABLE.courseId, courseId)); //|---- ya pe bhi change kiya (phle->.where(eq(STUDY_MATERIAL_TABLE.id, courseId));)
     });
 
     console.log("🚀 All notes generated and saved successfully.");

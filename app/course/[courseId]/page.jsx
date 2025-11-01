@@ -37,7 +37,7 @@ function Course() {
             {/* Course Intro */ }
             <CourseIntroCard course={course}></CourseIntroCard>
             {/* study Materials list */ }
-            <StudyMaterialSection></StudyMaterialSection>
+            <StudyMaterialSection courseId={courseId}></StudyMaterialSection>
             {/* chapter list */ }
             <ChaptersList course={course}></ChaptersList>
         </div>

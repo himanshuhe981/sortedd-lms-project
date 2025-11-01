@@ -1,6 +1,5 @@
-import { pgTable, serial, varchar, boolean,json } from "drizzle-orm/pg-core";
-import { text } from "drizzle-orm/gel-core";
-import { integer } from "drizzle-orm/gel-core";
+import { pgTable, serial, varchar, boolean, json, text, integer } from "drizzle-orm/pg-core";
+
 
 export const USER_TABLE = pgTable("users", {
   id: serial("id").primaryKey(),

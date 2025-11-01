@@ -1,7 +1,10 @@
-import React from 'react'
+import React, { useEffect,useState } from 'react'
 import MaterialCardItem from './MaterialCardItem'
+import axios from 'axios'
 
-function StudyMaterialSection() {
+function StudyMaterialSection({courseId}) {
+
+    const[studyTypeContent,setStudyTypeContent]=useState();
 
     const MaterialList=[
         {
@@ -35,6 +38,24 @@ function StudyMaterialSection() {
         
         }
 ]
+
+    useEffect(()=>{
+        GetStudymaterial();
+    },[])
+
+    const GetStudymaterial=async()=>{
+        const result=await axios.post('/api/study-type',{
+
+            courseId:courseId,
+            studyType:'ALL'
+
+        })
+        console.log("Received response:", result.data);
+
+        console.log(result?.data);
+        setStudyTypeContent(result.data);
+
+    }
 
   return (
     <div className='mt-4'>

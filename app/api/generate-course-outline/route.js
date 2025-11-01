@@ -191,7 +191,7 @@ export async function POST(req) {
         createdBy,
         courseLayout: aiResult, // store JSON directly
       })
-      .returning({ id: STUDY_MATERIAL_TABLE.id, courseLayout: STUDY_MATERIAL_TABLE.courseLayout });
+      .returning({ id: STUDY_MATERIAL_TABLE.id,courseId: STUDY_MATERIAL_TABLE.courseId, courseLayout: STUDY_MATERIAL_TABLE.courseLayout });//-----added extra courseId: STUDY_MATERIAL_TABLE.courseId,
 
     console.log(" Saved to DB...:", dbResult);
 
@@ -206,7 +206,7 @@ export async function POST(req) {
       name: 'notes.generate',
       data: {
       course: dbResult[0].courseLayout,
-      courseId:dbResult[0].id
+      courseId:dbResult[0].courseId //|yaha pe change (dbResult[0].id-->dbResult[0].courseId)
       }
         });
 
