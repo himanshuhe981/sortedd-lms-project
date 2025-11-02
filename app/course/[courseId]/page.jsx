@@ -32,12 +32,12 @@ function Course() {
     
   return (
     <div>
-        <DashboardHeader></DashboardHeader>
-        <div className='mx-10 md:mx-36 lg:px-24 mt-10'>
+        
+        <div className='' >
             {/* Course Intro */ }
             <CourseIntroCard course={course}></CourseIntroCard>
             {/* study Materials list */ }
-            <StudyMaterialSection courseId={courseId}></StudyMaterialSection>
+            <StudyMaterialSection courseId={courseId} course={course}></StudyMaterialSection>
             {/* chapter list */ }
             <ChaptersList course={course}></ChaptersList>
         </div>
@@ -46,3 +46,7 @@ function Course() {
 }
 
 export default Course
+
+
+//------------------------chat gpt version-------------
+

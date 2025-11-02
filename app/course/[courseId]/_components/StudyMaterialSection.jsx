@@ -1,8 +1,9 @@
 import React, { useEffect,useState } from 'react'
 import MaterialCardItem from './MaterialCardItem'
 import axios from 'axios'
+import Link from 'next/link';
 
-function StudyMaterialSection({courseId}) {
+function StudyMaterialSection({courseId,course}) {
 
     const[studyTypeContent,setStudyTypeContent]=useState();
 
@@ -67,7 +68,9 @@ function StudyMaterialSection({courseId}) {
 
         <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
             {MaterialList.map((item,index)=>(
-                <MaterialCardItem key={index}  item={item} studyTypeContent={studyTypeContent} ></MaterialCardItem>
+                
+                <MaterialCardItem key={index}  item={item} studyTypeContent={studyTypeContent} course={course} refreshData={GetStudymaterial} > </MaterialCardItem>
+                
             ))}
         </div>
 
