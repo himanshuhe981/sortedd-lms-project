@@ -2,6 +2,7 @@ import { CHAPTER_NOTES_TABLE, STUDY_TYPE_CONTENT_TABLE } from "@/configs/schema"
 import { NextResponse } from "next/server";
 import { db } from "@/configs/db";
 import { eq } from "drizzle-orm";
+import { and } from "drizzle-orm";
 
 export async function POST(req){
 
@@ -33,6 +34,14 @@ export async function POST(req){
         .where(eq(CHAPTER_NOTES_TABLE?.courseId,courseId));
 
         return NextResponse.json(notes);
+    }
+    else{
+
+        const result=await db.select().from(STUDY_TYPE_CONTENT_TABLE)
+        .where(and(eq(STUDY_TYPE_CONTENT_TABLE?.courseId,courseId),eq(STUDY_TYPE_CONTENT_TABLE.type,studyType)));
+      
+        return NextResponse.json(result[0]);
+
     }
 
 }
