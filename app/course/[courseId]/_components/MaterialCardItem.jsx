@@ -104,7 +104,7 @@ function MaterialCardItem({ item, studyTypeContent, course, refreshData }) {
   };
 
   return (
-    <Link href={'/course/'+course?.courseId+item.path}>
+    
     <div
       className={`border shadow-md rounded-lg p-4 flex flex-col items-center mt-4 
       ${!content ? 'grayscale' : ''}`}
@@ -136,12 +136,12 @@ function MaterialCardItem({ item, studyTypeContent, course, refreshData }) {
           Generate
         </Button>
       ) : (
-        <Button variant="outline" className="mt-3 w-full">
+        <Link href={'/course/'+course?.courseId+item.path}><Button variant="outline" className="mt-3 w-full">
           View
-        </Button>
+        </Button></Link>
       )}
     </div>
-    </Link>
+    
   );
 }
 

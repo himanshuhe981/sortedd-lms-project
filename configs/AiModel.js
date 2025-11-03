@@ -102,7 +102,21 @@ export const generateNotesAiModel = genAI.getGenerativeModel({
 
 //-----------------for study type generation---------------------------------
 
+//Flashcard model
+
 export const GenerateStudyTypeContentAiModel = genAI.getGenerativeModel({
+  model: "gemini-2.5-pro",
+  generationConfig: {
+    temperature: 0.8,
+    topP: 0.9,
+    maxOutputTokens: 8192,
+    responseMimeType: "application/json", 
+  },
+});
+
+//quiz model
+
+export const GenerateQuizAiModel = genAI.getGenerativeModel({
   model: "gemini-2.5-pro",
   generationConfig: {
     temperature: 0.8,

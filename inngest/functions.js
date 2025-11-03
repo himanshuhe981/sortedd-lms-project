@@ -429,91 +429,7 @@ export const GenerateNotes = inngest.createFunction(
     for (const chapter of missingChapters) {
       const i = chapter.index;
 
-      // const PROMPT = `
-      // You are a professional educational content generator. Write detailed, structured, and conceptually rich notes in **HTML format** for the given chapter of a course.
-
-      // The content must be suitable for integration in an online learning app and written in a clear, logically organized manner.
-
-      // ---
-
-      // ### 🧭 COURSE CONTEXT
-      // - **Category:** ${course?.courseType}  (exam, job, coding, prep, or practice)
-      // - **Topic:** ${course?.topic}
-      // - **Difficulty Level:** ${course?.difficultyLevel}
-      // - **Course Title:** ${course?.courseLayout?.course_summary?.title}
-      // - **Course Description:** ${course?.courseLayout?.course_summary?.description}
-      // - **Total Estimated Time:** ${course?.courseLayout?.course_summary?.estimated_total_time}
-
-      // ---
-
-      // ### 📘 CHAPTER DETAILS
-      // - **Chapter Title:** ${chapter?.title}
-      // - **Chapter Summary:** ${chapter?.summary}
-      // - **Chapter Emoji:** Generate **one single emoji** that best represents the *theme and subject* of this chapter.  
-        
-
-
-      // - **Estimated Study Time:** ${chapter?.estimated_time}
-      // - **Topics in this Chapter:**
-      // ${chapter?.topics?.map((t, i) => `${i + 1}. ${t}`).join("\n")}
-
-      // ---
-
-      // ### 🧩 INSTRUCTIONS
-      // 1. Generate full educational content for this chapter covering **every listed topic**.
-      // 2. Output must be in **pure HTML** (no <html>, <head>, <body>, or <title> tags).
-      // 3. Use these formatting rules:
-      //    - <h2> → Chapter title  
-      //    - <h3> → Topic titles  
-      //    - <p> → Explanations  
-      //    - <ul>/<li> → Bullet points  
-      //    - <b> or <i> → Highlight important terms  
-      //    - <pre><code>...</code></pre> → Use for equations or coding examples (if applicable)
-      // 4. Maintain a consistent academic tone depending on **category**:
-      //    - **exam:** concise theory, definitions, formulas, and typical problem types.  
-      //    - **job:** practical insights, interview-style explanations, and examples.  
-      //    - **coding:** algorithmic explanations, syntax, and performance notes.  
-      //    - **prep:** guided conceptual flow with short takeaways after each topic.  
-      //    - **practice:** interactive tone with “Try This” and “Key Insight” style examples.
-      // 5. Match the **depth** of content to the difficulty:
-      //    - *Easy* → focus on fundamentals and clear explanations.  
-      //    - *Moderate* → include moderate derivations, examples, and connections.  
-      //    - *Hard* → cover deep theory, derivations, and edge-case analysis.
-      // 6. End with a short **“Chapter Recap”** section summarizing the key points.
-
-      // ---
-
-      // ### 🧠 OUTPUT EXAMPLE STRUCTURE
-
-      // <h2>Foundations: EM Waves and Transmission Lines</h2>
-      // <p>Understanding electromagnetic wave behavior...</p>
-
-      // <h3>1. Review of Maxwells Equations</h3>
-      // <p>Maxwells equations form the cornerstone...</p>
-
-      // <ul>
-      //   <li>Gausss Law</li>
-      //   <li>Faradays Law</li>
-      //   <li>Ampères Circuital Law</li>
-      // </ul>
-
-      // <h3>2. Uniform Plane Waves</h3>
-      // <p>Plane waves propagate through free space...</p>
-
-      // <h3>Chapter Recap</h3>
-      // <ul>
-      //   <li>Maxwells equations form the theoretical base...</li>
-      //   <li>Transmission lines provide guided pathways...</li>
-      // </ul>
-
-      // ---
-
-      // Generate the complete HTML content now, but **output it as plain text**
-      // Do not set any response MIME type to text/html.
-      // Just return the HTML code as text, not as an HTML document.
-      // `;
-
-
+      
       const PROMPT = `
 You are a professional educational content generator. Write detailed, structured, and visually refined notes in **clean semantic HTML format** for the given chapter of a course.
 
@@ -813,4 +729,5 @@ export const GenerateStudyTypeContent = inngest.createFunction(
     return { ok: true, saved: Array.isArray(dbRes) ? dbRes[0] : dbRes };
   }
 );
+
 
