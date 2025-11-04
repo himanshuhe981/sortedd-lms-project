@@ -40,11 +40,90 @@ export async function POST(req){
         const result=await db.select().from(STUDY_TYPE_CONTENT_TABLE)
         .where(and(eq(STUDY_TYPE_CONTENT_TABLE?.courseId,courseId),eq(STUDY_TYPE_CONTENT_TABLE.type,studyType)));
       
-        return NextResponse.json(result[0]);
+        return NextResponse.json((result[0]));
+
 
     }
 
 }
+
+// -------------------------------------------------
+
+// import { CHAPTER_NOTES_TABLE, STUDY_TYPE_CONTENT_TABLE } from "@/configs/schema";
+// import { NextResponse } from "next/server";
+// import { db } from "@/configs/db";
+// import { eq, and } from "drizzle-orm";
+
+// export async function POST(req) {
+//   try {
+//     const { courseId, studyType } = await req.json();
+
+//     console.log("Received:", courseId, studyType);
+
+//     if (!courseId || !studyType) {
+//       return NextResponse.json({ error: "Missing courseId or studyType" }, { status: 400 });
+//     }
+
+//     if (studyType === "ALL") {
+//       const notes = await db
+//         .select()
+//         .from(CHAPTER_NOTES_TABLE)
+//         .where(eq(CHAPTER_NOTES_TABLE.courseId, courseId));
+
+//       const contentList = await db
+//         .select()
+//         .from(STUDY_TYPE_CONTENT_TABLE)
+//         .where(eq(STUDY_TYPE_CONTENT_TABLE.courseId, courseId));
+
+//       const result = {
+//         notes: notes,
+//         flashCard: contentList.find((item) => item.type === "Flashcard") || null,
+//         quiz: contentList.find((item) => item.type === "Quiz") || null,
+//         qa: null,
+//       };
+
+//       return NextResponse.json(JSON.parse(JSON.stringify(result)));
+//     }
+
+//     if (studyType === "notes") {
+//       const notes = await db
+//         .select()
+//         .from(CHAPTER_NOTES_TABLE)
+//         .where(eq(CHAPTER_NOTES_TABLE.courseId, courseId));
+
+//       return NextResponse.json(JSON.parse(JSON.stringify(notes)));
+//     }
+
+//     // 🧩 For Quiz, Flashcard, QA, etc.
+//     const result = await db
+//       .select()
+//       .from(STUDY_TYPE_CONTENT_TABLE)
+//       .where(
+//         and(
+//           eq(STUDY_TYPE_CONTENT_TABLE.courseId, courseId),
+//           eq(STUDY_TYPE_CONTENT_TABLE.type, studyType)
+//         )
+//       );
+
+//     // ✅ Guard for undefined result
+//     if (!result || result.length === 0) {
+//       return NextResponse.json({ message: "No data found for this study type." }, { status: 404 });
+//     }
+
+//     // ✅ Safely serialize
+//     const safeResult = JSON.parse(JSON.stringify(result[0] ?? {}));
+
+//     return NextResponse.json(safeResult);
+//   } catch (error) {
+//     console.error("Error in study-type route:", error);
+//     return NextResponse.json({ error: error.message }, { status: 500 });
+//   }
+// }
+
+
+
+
+
 
 // import { CHAPTER_NOTES_TABLE, STUDY_TYPE_CONTENT_TABLE } from "@/configs/schema";
 // import { NextResponse } from "next/server";
