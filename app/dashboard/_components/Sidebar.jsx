@@ -1,13 +1,16 @@
 'use client'
-import React from 'react'
+import React, { useContext } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Key, LayoutDashboard, Shield, UserCircle } from 'lucide-react'
 import { usePathname } from 'next/navigation';
 import { Progress } from '@/components/ui/progress'
 import Link from 'next/link'
+import { CourseCountContext } from '@/app/_context/CourseCountContext'
+
 
 function Sidebar() {
+    const {totalCourse,setTotalCourse}=useContext(CourseCountContext);
 
     const MenuList=[
         {
@@ -42,19 +45,22 @@ function Sidebar() {
             </Link>
             <div className='mt-5'>
                 {MenuList.map((menu,index) => (
-                
-                    <div key={index} className={`flex gap-4 items-center p-3 hover:bg-slate-200 rounded-lg cursor-pointer mt-3 ${path==menu.path&&`bg-slate-200`}`}>
+
+                     <Link key={index} href={menu.path}>
+                        <div key={index} className={`flex gap-4 items-center p-3 hover:bg-slate-200 rounded-lg cursor-pointer mt-3 ${path==menu.path&&`bg-slate-200`}`}>
                         <menu.icon></menu.icon>
                         <h2>{menu.name}</h2>
-                    </div>
+                        </div>
+                     </Link>
+              
                     
                 ))}
             </div>
         </div>
         <div className='border rounded-lg bg-slate-100 p-5 absolute bottom-10 w-[84%]'>
-            <h2 className='text-lg mb-2'>Available Credits :5</h2>
-            <Progress value={30}/>
-            <h2 className='text-sm mt-1'>1 Out of 5 Credits used</h2>
+            <h2 className='text-lg mb-2'>Available Credits :{(5-totalCourse)}</h2>
+            <Progress value={(totalCourse/5)*100}/>
+            <h2 className='text-sm mt-1'>{totalCourse} Out of 5 Credits used</h2>
             <Link href={'/dashboard/upgrade'} className='text-primary text-xs'>Upgrade to create more</Link>
         </div>
         

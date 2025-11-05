@@ -229,7 +229,7 @@ function Quiz() {
 
   const GetQuiz = async () => {
     const result = await axios.post('/api/study-type', {
-      courseId,
+      courseId:courseId,
       studyType: 'Quiz',
     });
     setQuizData(result.data);

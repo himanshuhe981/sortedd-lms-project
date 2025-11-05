@@ -1,11 +1,12 @@
 'use client'
 import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useUser } from '@clerk/nextjs';
 import { eq } from 'drizzle-orm';
 import CourseCardItem from './CourseCardItem';
 import { Button } from '@/components/ui/button';
 import { RefreshCw } from 'lucide-react';
+import { CourseCountContext } from '@/app/_context/CourseCountContext';
 
 function CourseList() {
 
@@ -13,6 +14,7 @@ function CourseList() {
 
     const[couseList,setCourseList]=useState([]);
     const[loading,setLoading]=useState(false);
+    const {totalCourse,setTotalCourse}=useContext(CourseCountContext);
 
 
     useEffect(()=>{
@@ -26,6 +28,7 @@ function CourseList() {
             console.log(result);
             setCourseList(result.data.result);
             setLoading(false);
+            setTotalCourse(result.data.result?.length);
     }
 
   return (

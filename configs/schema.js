@@ -1,4 +1,5 @@
 import { pgTable, serial, varchar, boolean, json, text, integer, PgTable } from "drizzle-orm/pg-core";
+import { ppid } from "process";
 
 
 export const USER_TABLE = pgTable("users", {
@@ -6,6 +7,7 @@ export const USER_TABLE = pgTable("users", {
   name: varchar("name", { length: 255 }).notNull(),
   email: varchar("email", { length: 255 }).notNull(),
   isMember: boolean("is_member").default(false),
+  customerId:varchar()
 });
 
 export const STUDY_MATERIAL_TABLE = pgTable('studyMaterial',{
@@ -33,4 +35,10 @@ export const STUDY_TYPE_CONTENT_TABLE=pgTable('studyTypeContent',{
   content:json(),
   type:varchar().notNull(),
   status:varchar().default('Generating')
+})
+
+export const PAYMENT_RECORD_TABLE=pgTable('paymentRecord',{
+  id:serial().primaryKey(),
+  customerId:varchar(),
+  sessionId:varchar(),
 })
