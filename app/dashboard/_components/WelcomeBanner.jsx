@@ -6,6 +6,7 @@ import { useUser } from '@clerk/nextjs'
 function WelcomeBanner() {
 
     const {user}=useUser();
+    console.log(user,'asli');
 
   return (
     <div className='pd-5 text-white bg-primary rounded-lg w-full flex items-center gap-6'>

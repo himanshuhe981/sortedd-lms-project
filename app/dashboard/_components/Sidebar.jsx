@@ -1,5 +1,5 @@
 'use client'
-import React, { useContext } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { Key, LayoutDashboard, Shield, UserCircle } from 'lucide-react'
@@ -7,11 +7,34 @@ import { usePathname } from 'next/navigation';
 import { Progress } from '@/components/ui/progress'
 import Link from 'next/link'
 import { CourseCountContext } from '@/app/_context/CourseCountContext'
+import { useUser } from '@clerk/nextjs'
+import axios from 'axios'
+
+
 
 
 function Sidebar() {
     const {totalCourse,setTotalCourse}=useContext(CourseCountContext);
 
+    const {user}=useUser();
+    const [member,setMember]=useState([]);
+    const [isPremium,setIsPremium]=useState(false);
+
+    useEffect(()=>{
+        user&&UserPata()    
+    },[user])
+
+    const UserPata=async()=>{
+        
+        const result=await axios.get('/api/user-details')
+
+        setMember(result.data[0])
+      
+        
+    }
+   
+    
+   
     const MenuList=[
         {
             name:'Dashboard',
@@ -40,9 +63,13 @@ function Sidebar() {
             <h2 className='font-semibold text-3xl'>sortedd</h2>
         </div>
         <div className='mt-10'>
-            <Link href={'/create'} >
+            {(member?.isMember)?<Link href={'/create'} >
                 <Button className='w-full'>+ Create New</Button>
-            </Link>
+                </Link>:<>{(5-totalCourse>0)?<Link href={'/create'} >
+                <Button className='w-full'>+ Create New</Button>
+                </Link>:<Link href={'/dashboard/upgrade'} >
+                <Button className='w-full'>+ Create New</Button>
+                </Link>}</>}
             <div className='mt-5'>
                 {MenuList.map((menu,index) => (
 
@@ -58,10 +85,13 @@ function Sidebar() {
             </div>
         </div>
         <div className='border rounded-lg bg-slate-100 p-5 absolute bottom-10 w-[84%]'>
-            <h2 className='text-lg mb-2'>Available Credits :{(5-totalCourse)}</h2>
-            <Progress value={(totalCourse/5)*100}/>
+            {(member?.isMember)?<><h2 className='text-lg mb-2'>Premium Member </h2>
+            </>
+            :<><Progress value={(totalCourse/5)*100}/>
             <h2 className='text-sm mt-1'>{totalCourse} Out of 5 Credits used</h2>
-            <Link href={'/dashboard/upgrade'} className='text-primary text-xs'>Upgrade to create more</Link>
+            <Link href={'/dashboard/upgrade'} className='text-primary text-xs'>Upgrade to create more</Link></>
+        }
+            
         </div>
         
     </div>
@@ -69,3 +99,6 @@ function Sidebar() {
 }
 
 export default Sidebar
+
+//--------------------------------------------
+

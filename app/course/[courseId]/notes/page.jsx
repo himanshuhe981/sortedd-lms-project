@@ -242,8 +242,8 @@ export default function NotesPage() {
   const onSidebarClick = (chapterIdx, id) => toggleTopicRead(chapterIdx, id);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800 font-sans">
-      <div className="max-w-[1400px] mx-auto flex gap-6 px-4 md:px-8 py-8">
+    <div className="min-h-screen bg-gray-50 text-gray-800 font-sans ">
+      <div className="  flex gap-6 px-4 md:px-8 py-8">
         {/* Sidebar */}
         <aside className="hidden md:flex md:w-80 flex-col sticky top-6 h-[80vh] self-start bg-white rounded-xl border border-gray-100 p-5 shadow-sm overflow-y-auto">
           <div className="mb-4">
@@ -315,8 +315,8 @@ export default function NotesPage() {
         </aside>
 
         {/* Main content */}
-        <main className="flex-1">
-          <div className="mb-6 flex items-center justify-between">
+        <main className="flex-1 w-[70%] ">
+          <div className="mb-6 flex items-center justify-between ">
             <div>
               <div className="text-sm text-gray-500">Reading</div>
               <div className="text-2xl font-bold text-gray-800">

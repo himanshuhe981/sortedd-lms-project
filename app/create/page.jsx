@@ -27,7 +27,7 @@ function Create() {
       }
       
     ))
-    console.log(formData);
+    // console.log(formData);
   }
 
   // used to save user input and generate course layout using Ai
@@ -49,7 +49,7 @@ function Create() {
 
     toast("Your Course Is Generating, Click on Refresh after Sometime")
 
-    console.log(result);
+    // console.log(result);
     
   }
 

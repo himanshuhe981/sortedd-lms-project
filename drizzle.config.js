@@ -5,6 +5,6 @@ export default defineConfig({
   schema: "./configs/schema.js",
 
   dbCredentials:{
-    url:'postgresql://neondb_owner:npg_S1UkAFjI9Yrf@ep-super-water-ahg6r4fy.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
+    url:NEXT_PUBLIC_DATABASE_CONNECTION_STRING
   }
 });
