@@ -66,6 +66,78 @@
 
 // }
 
+//------------------------working version till deploypent--------
+
+// import { NextResponse } from "next/server";
+// import Stripe from "stripe";
+// import { db } from "@/configs/db";
+// import { USER_TABLE, PAYMENT_RECORD_TABLE } from "@/configs/schema";
+// import { eq } from "drizzle-orm";
+
+// export async function POST(req) {
+//   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+//     apiVersion: "2024-06-20",
+//   });
+
+//   const body = await req.text(); // raw body needed
+//   const signature = req.headers.get("stripe-signature");
+
+//   let event;
+
+//   try {
+//     event = stripe.webhooks.constructEvent(
+//       body,
+//       signature,
+//       process.env.STRIPE_WEB_HOOK_KEY
+//     );
+//   } catch (err) {
+//     console.log("⚠️ Webhook Signature Failed:", err.message);
+//     return new Response("Webhook signature error", { status: 400 });
+//   }
+
+//   if (event.type === "checkout.session.completed") {
+//     const session = event.data.object;
+
+//     const customerId = session.customer;
+//     const email = session.customer_details.email;
+//     const sessionId = session.id;
+
+//     // 1️⃣ Update user to member
+//     await db
+//       .update(USER_TABLE)
+//       .set({
+//         isMember: true,
+//         customerId: customerId,
+//       })
+//       .where(eq(USER_TABLE.email, email));
+
+//     // 2️⃣ Save session in paymentRecord
+//     await db.insert(PAYMENT_RECORD_TABLE).values({
+//       customerId: customerId,
+//       sessionId: sessionId,
+//     });
+
+//     console.log("✅ User upgraded + payment record saved");
+//   }
+
+//   if (event.type === "customer.subscription.deleted") {
+//     const subscription = event.data.object;
+//     const customerId = subscription.customer;
+
+//     // Mark user as non-member
+//     await db
+//       .update(USER_TABLE)
+//       .set({ isMember: false })
+//       .where(eq(USER_TABLE.customerId, customerId));
+
+//     console.log("⚠️ Subscription canceled. User downgraded.");
+//   }
+
+//   return NextResponse.json({ message: "Webhook received" });
+// }
+
+//------------------after issues in deployemnt--------------------------
+
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { db } from "@/configs/db";
@@ -73,63 +145,52 @@ import { USER_TABLE, PAYMENT_RECORD_TABLE } from "@/configs/schema";
 import { eq } from "drizzle-orm";
 
 export async function POST(req) {
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-    apiVersion: "2024-06-20",
-  });
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
-  const body = await req.text(); // raw body needed
+  const body = await req.text();
   const signature = req.headers.get("stripe-signature");
 
   let event;
 
   try {
-    event = stripe.webhooks.constructEvent(
-      body,
-      signature,
-      process.env.STRIPE_WEB_HOOK_KEY
-    );
+    event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEB_HOOK_KEY);
   } catch (err) {
-    console.log("⚠️ Webhook Signature Failed:", err.message);
+    console.log("⚠️ Webhook signature verification failed:", err.message);
     return new Response("Webhook signature error", { status: 400 });
   }
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
 
-    const customerId = session.customer;
     const email = session.customer_details.email;
+    const customerId = session.customer;
     const sessionId = session.id;
 
-    // 1️⃣ Update user to member
-    await db
-      .update(USER_TABLE)
-      .set({
-        isMember: true,
-        customerId: customerId,
-      })
+    await db.update(USER_TABLE)
+      .set({ isMember: true, customerId })
       .where(eq(USER_TABLE.email, email));
 
-    // 2️⃣ Save session in paymentRecord
-    await db.insert(PAYMENT_RECORD_TABLE).values({
-      customerId: customerId,
-      sessionId: sessionId,
-    });
+    await db.insert(PAYMENT_RECORD_TABLE).values({ customerId, sessionId });
 
-    console.log("✅ User upgraded + payment record saved");
+    console.log("✅ Membership activated + Payment record saved");
   }
 
   if (event.type === "customer.subscription.deleted") {
     const subscription = event.data.object;
     const customerId = subscription.customer;
 
-    // Mark user as non-member
-    await db
-      .update(USER_TABLE)
+    await db.update(USER_TABLE)
       .set({ isMember: false })
       .where(eq(USER_TABLE.customerId, customerId));
 
-    console.log("⚠️ Subscription canceled. User downgraded.");
+    console.log("⚠️ Subscription canceled — membership revoked");
   }
 
-  return NextResponse.json({ message: "Webhook received" });
+  return NextResponse.json({ received: true });
 }
+
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};

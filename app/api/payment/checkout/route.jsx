@@ -53,7 +53,7 @@ export async function POST(req) {
         },
       ],
       success_url: `${process.env.NEXT_PUBLIC_HOST_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_HOST_URL}/upgrade`,
+      cancel_url: `${process.env.NEXT_PUBLIC_HOST_URL}/dashboard/upgrade`,
       subscription_data: {
         metadata: {
           note: "User upgraded via dashboard",
