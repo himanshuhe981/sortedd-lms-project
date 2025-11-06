@@ -24,7 +24,7 @@ export async function POST(req){
             notes:notes,
             flashCard:contentList?.find(item=>item.type=='Flashcard'),
             quiz:contentList?.find(item=>item.type=='Quiz'),
-            qa:null
+            mindmap:contentList?.find(item=>item.type=='Mindmap'),
         }
         return NextResponse.json(result);
     }

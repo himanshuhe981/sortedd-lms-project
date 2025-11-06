@@ -168,7 +168,54 @@ Example format:
 }
 `;
 
-  } else {
+  } else if(type === "Mindmap"){
+
+    PROMPT = `
+You are a study-mindmap generator for students.
+
+Generate a JSON OBJECT with exactly two fields: "mindmap" and "cheatsheet".
+
+1) "mindmap" must be a JSON ARRAY of objects.  
+Each object must have:
+  - "title": a short clear concept (string)
+  - "subtopics": an ARRAY of 3-7 short related subtopic strings
+
+FORMAT EXAMPLE FOR "mindmap":
+"mindmap": [
+  {
+    "title": "Dynamic Programming Basics",
+    "subtopics": [
+      "Optimal Substructure",
+      "Overlapping Subproblems",
+      "Memoization",
+      "Tabulation"
+    ]
+  },
+  {
+    "title": "Classic DP Problems",
+    "subtopics": [
+      "Knapsack",
+      "LCS",
+      "LIS",
+      "Edit Distance"
+    ]
+  }
+]
+
+2) "cheatsheet" must be a JSON ARRAY of objects.
+Each object must have:
+  - "topic": concept name (string)
+  - "summary": 1-3 sentence explanation (string)
+
+Return ONLY valid JSON.  
+Do not include markdown, comments, titles, or explanations outside the JSON.
+Use the topic: "${chapters}"
+
+`;
+
+  }
+  
+  else {
     PROMPT = `Unknown study type: ${type}.`;
   }
 

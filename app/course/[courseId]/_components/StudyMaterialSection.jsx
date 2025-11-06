@@ -35,11 +35,11 @@ function StudyMaterialSection({courseId,course}) {
         
         },{
         
-            name:'Question/Answer',
-            desc:'Help to practice your learning',
+            name:'Mindmap',
+            desc:'Revise Like Pro',
             icon:'/qa.png',
-            path:'/qa',
-            type:'qa'
+            path:'/mindmap',
+            type:'mindmap'
         
         }
 ]
@@ -57,7 +57,7 @@ function StudyMaterialSection({courseId,course}) {
         })
         console.log("Received response:", result.data);
 
-        console.log(result?.data);
+        // console.log(result?.data,"ye wala data");
         setStudyTypeContent(result.data);
 
     }
