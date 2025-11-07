@@ -162,6 +162,9 @@ export async function POST(req) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
 
+    console.log(session,"session wala data");
+    
+
     const email = session.customer_details.email;
     const customerId = session.customer;
     const sessionId = session.id;

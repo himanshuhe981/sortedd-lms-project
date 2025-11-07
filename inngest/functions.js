@@ -71,317 +71,6 @@ export const CreateNewUser=inngest.createFunction(
 
 );
 
-// export const GenerateNotes=inngest.createFunction(
-//   {id:'generate-course'},
-//   {event:'notes-generate'},
-//   async({event,step})=>{
-//     const {course}=event.data;
-
-//     // Generate notes for each chapter with ai
-
-//     const notesResult=await step.run('Generate Chapter Notes',async()=>{
-//        const Chapters=course?.courseLayout?.chapters;
-//        let index=0;
-//        Chapters.forEach(async(chapter)=>{
-//         const PROMPT='';
-//         const result=await generateNotesAiModel.sendMessage(PROMPT);
-//         const aiResp=result.response.text();
-
-//         await db.insert(CHAPTER_NOTES_TABLE).values({
-//           chapterId:index,
-//           courseId:course?.courseId,
-//           notes:aiResp
-//         })
-//         index=index+1;
-
-//        })
-//        return 'Completed';
-//     })
-
-//     //Update Status to 'Ready from generating'
-//     const updatedCourseStatusResult=await step.run('Update Course Status to Ready',async()=>{
-//       const result=await db.update(STUDY_MATERIAL_TABLE).set({
-//         status:'Ready'
-//       }).where(eq(STUDY_MATERIAL_TABLE.courseId,course?.courseId))
-//       return 'Success';
-//     });
-
-    
-//   }
-// )
-
-
-
-// export const GenerateNotes = inngest.createFunction(
-//   { id: "generate-course-notes" },
-//   { event: "notes.generate" },
-//   async ({ event, step }) => {
-//     const { course } = event.data;
-
-//     // Step 1: Generate notes for each chapter
-//     const notesResult = await step.run("Generate Chapter Notes", async () => {
-//       const chapters = course?.courseLayout?.chapters || [];
-
-//       for (let index = 0; index < chapters.length; index++) {
-//         const chapter = chapters[index];
-
-//         const PROMPT = `
-//       You are a professional educational content generator. Write detailed, structured, and conceptually rich notes in **HTML format** for the given chapter of a course.
-
-//       The content must be suitable for integration in an online learning app and written in a clear, logically organized manner.
-
-//       ---
-
-//       ### 🧭 COURSE CONTEXT
-//       - **Category:** ${course?.courseType}  (exam, job, coding, prep, or practice)
-//       - **Topic:** ${course?.topic}
-//       - **Difficulty Level:** ${course?.difficultyLevel}
-//       - **Course Title:** ${course?.courseLayout?.course_summary?.title}
-//       - **Course Description:** ${course?.courseLayout?.course_summary?.description}
-//       - **Total Estimated Time:** ${course?.courseLayout?.course_summary?.estimated_total_time}
-
-//       ---
-
-//       ### 📘 CHAPTER DETAILS
-//       - **Chapter Title:** ${chapter?.title}
-//       - **Chapter Summary:** ${chapter?.summary}
-//       - **Estimated Study Time:** ${chapter?.estimated_time}
-//       - **Topics in this Chapter:**
-//       ${chapter?.topics?.map((t, i) => `${i + 1}. ${t}`).join("\n")}
-
-//       ---
-
-//       ### 🧩 INSTRUCTIONS
-//       1. Generate full educational content for this chapter covering **every listed topic**.
-//       2. Output must be in **pure HTML** (no <html>, <head>, <body>, or <title> tags).
-//       3. Use these formatting rules:
-//          - <h2> → Chapter title  
-//          - <h3> → Topic titles  
-//          - <p> → Explanations  
-//          - <ul>/<li> → Bullet points  
-//          - <b> or <i> → Highlight important terms  
-//          - <pre><code>...</code></pre> → Use for equations or coding examples (if applicable)
-//       4. Maintain a consistent academic tone depending on **category**:
-//          - **exam:** concise theory, definitions, formulas, and typical problem types.  
-//          - **job:** practical insights, interview-style explanations, and examples.  
-//          - **coding:** algorithmic explanations, syntax, and performance notes.  
-//          - **prep:** guided conceptual flow with short takeaways after each topic.  
-//          - **practice:** interactive tone with “Try This” and “Key Insight” style examples.
-//       5. Match the **depth** of content to the difficulty:
-//          - *Easy* → focus on fundamentals and clear explanations.  
-//          - *Moderate* → include moderate derivations, examples, and connections.  
-//          - *Hard* → cover deep theory, derivations, and edge-case analysis.
-//       6. End with a short **“Chapter Recap”** section summarizing the key points.
-
-//       ---
-
-//       ### 🧠 OUTPUT EXAMPLE STRUCTURE
-
-//       <h2>Foundations: EM Waves and Transmission Lines</h2>
-//       <p>Understanding electromagnetic wave behavior...</p>
-
-//       <h3>1. Review of Maxwells Equations</h3>
-//       <p>Maxwells equations form the cornerstone...</p>
-
-//       <ul>
-//         <li>Gausss Law</li>
-//         <li>Faradays Law</li>
-//         <li>Ampères Circuital Law</li>
-//       </ul>
-
-//       <h3>2. Uniform Plane Waves</h3>
-//       <p>Plane waves propagate through free space...</p>
-
-//       <h3>Chapter Recap</h3>
-//       <ul>
-//         <li>Maxwells equations form the theoretical base...</li>
-//         <li>Transmission lines provide guided pathways...</li>
-//       </ul>
-
-//       ---
-
-//       Generate the complete HTML content now.
-//       `;
-
-
-//         const aiResult = await generateNotesAiModel.generateContent(PROMPT);
-//         const aiResp = await aiResult.response.text();
-
-//         await db.insert(CHAPTER_NOTES_TABLE).values({
-//           chapterId: index + 1,
-//           courseId: course?.courseId,
-//           notes: aiResp,
-//         });
-//       }
-
-//       return "Notes generation complete";
-//     });
-
-//     // Step 2: Update course status
-//     await step.run("Update Course Status to Ready", async () => {
-//       await db
-//         .update(STUDY_MATERIAL_TABLE)
-//         .set({ status: "Ready" })
-//         .where(eq(STUDY_MATERIAL_TABLE.courseId, course?.courseId));
-//       return "Success";
-//     });
-
-//     return { success: true, notesResult };
-//   }
-// );
-
-
-// ------------------------------------------Good working function------------
-// 
-
-// export const GenerateNotes = inngest.createFunction(
-//   { id: "generate-notes" },
-//   { event: "notes.generate" },
-//   async ({ event, step }) => {
-//     const { course, courseId } = event.data;
-
-//     console.log("🎯 Starting notes generation for course:", courseId);
-
-//     // Step 1: Get chapters from the course outline
-//     const chapters = course?.chapters || [];
-//     if (chapters.length === 0) {
-//       console.warn("⚠️ No chapters found in course layout!");
-//       return { message: "No chapters found" };
-//     }
-
-//     // Step 2: Iterate through chapters
-//     for (let i = 0; i < chapters.length; i++) {
-//       const chapter = chapters[i];
-
-//       const PROMPT = `
-//       You are a professional educational content generator. Write detailed, structured, and conceptually rich notes in **HTML format** for the given chapter of a course.
-
-//       The content must be suitable for integration in an online learning app and written in a clear, logically organized manner.
-
-//       ---
-
-//       ### 🧭 COURSE CONTEXT
-//       - **Category:** ${course?.courseType}  (exam, job, coding, prep, or practice)
-//       - **Topic:** ${course?.topic}
-//       - **Difficulty Level:** ${course?.difficultyLevel}
-//       - **Course Title:** ${course?.courseLayout?.course_summary?.title}
-//       - **Course Description:** ${course?.courseLayout?.course_summary?.description}
-//       - **Total Estimated Time:** ${course?.courseLayout?.course_summary?.estimated_total_time}
-
-//       ---
-
-//       ### 📘 CHAPTER DETAILS
-//       - **Chapter Title:** ${chapter?.title}
-//       - **Chapter Summary:** ${chapter?.summary}
-//       - **Estimated Study Time:** ${chapter?.estimated_time}
-//       - **Topics in this Chapter:**
-//       ${chapter?.topics?.map((t, i) => `${i + 1}. ${t}`).join("\n")}
-
-//       ---
-
-//       ### 🧩 INSTRUCTIONS
-//       1. Generate full educational content for this chapter covering **every listed topic**.
-//       2. Output must be in **pure HTML** (no <html>, <head>, <body>, or <title> tags).
-//       3. Use these formatting rules:
-//          - <h2> → Chapter title  
-//          - <h3> → Topic titles  
-//          - <p> → Explanations  
-//          - <ul>/<li> → Bullet points  
-//          - <b> or <i> → Highlight important terms  
-//          - <pre><code>...</code></pre> → Use for equations or coding examples (if applicable)
-//       4. Maintain a consistent academic tone depending on **category**:
-//          - **exam:** concise theory, definitions, formulas, and typical problem types.  
-//          - **job:** practical insights, interview-style explanations, and examples.  
-//          - **coding:** algorithmic explanations, syntax, and performance notes.  
-//          - **prep:** guided conceptual flow with short takeaways after each topic.  
-//          - **practice:** interactive tone with “Try This” and “Key Insight” style examples.
-//       5. Match the **depth** of content to the difficulty:
-//          - *Easy* → focus on fundamentals and clear explanations.  
-//          - *Moderate* → include moderate derivations, examples, and connections.  
-//          - *Hard* → cover deep theory, derivations, and edge-case analysis.
-//       6. End with a short **“Chapter Recap”** section summarizing the key points.
-
-//       ---
-
-//       ### 🧠 OUTPUT EXAMPLE STRUCTURE
-
-//       <h2>Foundations: EM Waves and Transmission Lines</h2>
-//       <p>Understanding electromagnetic wave behavior...</p>
-
-//       <h3>1. Review of Maxwells Equations</h3>
-//       <p>Maxwells equations form the cornerstone...</p>
-
-//       <ul>
-//         <li>Gausss Law</li>
-//         <li>Faradays Law</li>
-//         <li>Ampères Circuital Law</li>
-//       </ul>
-
-//       <h3>2. Uniform Plane Waves</h3>
-//       <p>Plane waves propagate through free space...</p>
-
-//       <h3>Chapter Recap</h3>
-//       <ul>
-//         <li>Maxwells equations form the theoretical base...</li>
-//         <li>Transmission lines provide guided pathways...</li>
-//       </ul>
-
-//       ---
-
-//       Generate the complete HTML content now, but **output it as plain text**
-//       Do not set any response MIME type to text/html.
-//       Just return the HTML code as text, not as an HTML document.
-      
-//       `;
-
-//       // Step 3: Check for existing notes to avoid duplicates
-//       const existing = await db
-//         .select()
-//         .from(CHAPTER_NOTES_TABLE)
-//         .where(
-//           and(
-//             eq(CHAPTER_NOTES_TABLE.courseId, courseId),
-//             eq(CHAPTER_NOTES_TABLE.chapterId, i + 1)
-//           )
-//         );
-
-//       if (existing.length === 0) {
-//         // Step 4: Generate notes via AI
-//         const aiResponse = await step.run(`Generate notes for Chapter ${i + 1}`, async () => {
-//           const result = await generateNotesAiModel.generateContent(PROMPT);
-//           const text = await result.response.text();
-//           return text;
-//         });
-
-//         // Step 5: Save notes to DB
-//         await db.insert(CHAPTER_NOTES_TABLE).values({
-//           courseId,
-//           chapterId: i + 1,
-//           notes: aiResponse,
-//         });
-
-//         console.log(`✅ Saved notes for Chapter ${i + 1}`);
-//       } else {
-//         console.log(`⚠️ Skipping Chapter ${i + 1}, notes already exist`);
-//       }
-
-//       // Optional: delay to avoid rate limit
-//       await new Promise((r) => setTimeout(r, 2000));
-//     }
-
-//     // Step 6: Update course status
-//     await step.run("Update Course Status", async () => {
-//       await db
-//         .update(STUDY_MATERIAL_TABLE)
-//         .set({ status: "Ready" })
-//         .where(eq(STUDY_MATERIAL_TABLE.id, courseId));
-//     });
-
-//     console.log("🚀 All notes generated and saved successfully.");
-//     return { message: "Notes generation complete" };
-//   }
-// );
-
 
 // ---------------------------------------------------Optimized version for better speed-------------
 
@@ -559,40 +248,7 @@ Do **not** set MIME type or wrap the content; just output the HTML code as plain
   }
 );
 
-//------------------------------------------ My version Not working (returns Null in Content field of study-type-content-table -----------------------------------------------
 
-// export const GenerateStudyTypeContent=inngest.createFunction(
-//   {id:'Generate Study Type Content'},
-//   {event:'studyType.content'},
-
-//   async({event,step})=>{
-//     const {studyType,prompt,courseId,recordId}=event.data;
-
-//     const FlashcardAiResult=await step.run('Generating Flashcard using AI',async()=>{
-//       const result=await GenerateStudyTypeContentAiModel.generateContent(prompt)
-//     })
-
-//     console.log(FlashcardAiResult);
-    
-    
-
-//     //save the Result
-
-//     const DbResult=await step.run('Save Result to DB' ,async()=>{
-//       const result=await db.update(STUDY_TYPE_CONTENT_TABLE)
-//       .set({
-//         content:FlashcardAiResult
-//       }).where(eq(STUDY_TYPE_CONTENT_TABLE.id,recordId))
-      
-
-//       return 'Data Inserted'
-//     })
-
-//   }
-// )
-
-
-// functions.js (replace your old GenerateStudyTypeContent with this)
 
 // --------------------------------------------------ChatGpt version Working good-------------------------
 
@@ -731,3 +387,150 @@ export const GenerateStudyTypeContent = inngest.createFunction(
 );
 
 
+//-------------- to improve speed i used this code from gpt---------------------
+
+// import { inngest } from "./client";
+// import { db } from "@/configs/db";
+// import {
+//   CHAPTER_NOTES_TABLE,
+//   STUDY_MATERIAL_TABLE,
+//   STUDY_TYPE_CONTENT_TABLE,
+// } from "@/configs/schema";
+// import { eq } from "drizzle-orm";
+// import {
+//   generateNotesAiModel,
+//   GenerateStudyTypeContentAiModel,
+// } from "@/configs/AiModel";
+
+// /* ────────────────────────────────────────────────
+//    Keep Your Old CreateNewUser (But We Don't Use It)
+//    ───────────────────────────────────────────────── */
+// export const CreateNewUser = inngest.createFunction(
+//   { id: "create-user" },
+//   { event: "user.create" },
+//   async ({ event }) => {
+//     return "User create event bypassed ✅ (Handled manually in /api/create-user)";
+//   }
+// );
+
+// /* ────────────────────────────────────────────────
+//    1) Generate Notes (Optimized: Controlled Parallelism)
+//    ───────────────────────────────────────────────── */
+// export const GenerateNotes = inngest.createFunction(
+//   { id: "generate-notes-optimized" },
+//   { event: "notes.generate" },
+//   async ({ event }) => {
+//     const { course, courseId } = event.data;
+//     const chapters = course?.chapters || [];
+
+//     if (!chapters.length) return { message: "No chapters in outline" };
+
+//     // Fetch existing chapter notes
+//     const existing = await db
+//       .select({ chapterId: CHAPTER_NOTES_TABLE.chapterId })
+//       .from(CHAPTER_NOTES_TABLE)
+//       .where(eq(CHAPTER_NOTES_TABLE.courseId, courseId));
+
+//     const doneChapters = new Set(existing.map((c) => c.chapterId));
+
+//     // Filter chapters needing generation
+//     const toGenerate = chapters.map((c, i) => ({ index: i + 1, c })).filter(
+//       (x) => !doneChapters.has(x.index)
+//     );
+
+//     if (!toGenerate.length) {
+//       await db
+//         .update(STUDY_MATERIAL_TABLE)
+//         .set({ status: "Ready" })
+//         .where(eq(STUDY_MATERIAL_TABLE.courseId, courseId));
+//       return { message: "All notes already existed ✅" };
+//     }
+
+//     // Concurrency limit to avoid slowdowns
+//     const CONCURRENCY = 2;
+//     let running = [];
+
+//     const runTask = async ({ index, c }) => {
+//       const prompt = `
+// Generate HTML-only chapter notes for "${c.title}" covering:
+// ${c.topics.map((t, i) => `${i + 1}. ${t}`).join("\n")}
+// Return clean <h2>, <h3>, <p>, <ul>, <li> only.`;
+
+//       const result = await generateNotesAiModel.generateContent(prompt);
+//       const text = await result.response.text();
+
+//       await db.insert(CHAPTER_NOTES_TABLE).values({
+//         chapterId: index,
+//         courseId,
+//         notes: text,
+//       });
+//     };
+
+//     for (const chapter of toGenerate) {
+//       running.push(runTask(chapter));
+//       if (running.length >= CONCURRENCY) {
+//         await Promise.race(running);
+//         running = running.filter((p) => !p.done);
+//       }
+//     }
+
+//     await Promise.all(running);
+
+//     await db
+//       .update(STUDY_MATERIAL_TABLE)
+//       .set({ status: "Ready" })
+//       .where(eq(STUDY_MATERIAL_TABLE.courseId, courseId));
+
+//     return { message: `Notes generated for ${toGenerate.length} chapters ✅` };
+//   }
+// );
+
+// /* ────────────────────────────────────────────────
+//    Helper functions for extracting + parsing JSON output
+//    ───────────────────────────────────────────────── */
+// function extractText(modelResult) {
+//   try {
+//     return (
+//       modelResult?.response?.candidates?.[0]?.content?.parts?.[0]?.text ||
+//       modelResult?.text ||
+//       JSON.stringify(modelResult)
+//     );
+//   } catch {
+//     return String(modelResult);
+//   }
+// }
+
+// function parseJsonMaybe(text) {
+//   try {
+//     return JSON.parse(text);
+//   } catch {
+//     try {
+//       const match = text.match(/\[[\s\S]*\]|\{[\s\S]*\}/);
+//       return match ? JSON.parse(match[0]) : text;
+//     } catch {
+//       return text;
+//     }
+//   }
+// }
+
+// /* ────────────────────────────────────────────────
+//    2) Generate Flashcards, Quiz, Mindmap (Optimized)
+//    ───────────────────────────────────────────────── */
+// export const GenerateStudyTypeContent = inngest.createFunction(
+//   { id: "study-type-generate-optimized" },
+//   { event: "studyType.content" },
+//   async ({ event }) => {
+//     const { prompt, recordId } = event.data;
+
+//     const ai = await GenerateStudyTypeContentAiModel.generateContent(prompt);
+//     const text = extractText(ai);
+//     const parsed = parseJsonMaybe(text);
+
+//     await db
+//       .update(STUDY_TYPE_CONTENT_TABLE)
+//       .set({ content: parsed, status: parsed ? "Ready" : "Failed" })
+//       .where(eq(STUDY_TYPE_CONTENT_TABLE.id, recordId));
+
+//     return { ok: true, recordId };
+//   }
+// );
