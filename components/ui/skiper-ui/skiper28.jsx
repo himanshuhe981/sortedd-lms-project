@@ -9,6 +9,7 @@ import {
 import ReactLenis from "lenis/react";
 import React, { useRef } from "react";
 
+
 const Skiper28 = () => {
   const targetRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -25,8 +26,15 @@ const Skiper28 = () => {
         className="relative z-0 h-[300vh] w-screen bg-[#f5f4f3] text-black">
         <div
           className="absolute left-1/2 top-[10%] grid -translate-x-1/2 content-start justify-items-center gap-6 text-center text-black">
+            <div >
+             
+              <h1 className="text-6xl font-bold leading-tight text-center">
+            Stop Studying Messy. Keep Your Brain{" "}
+            <span className="text-[#BCE94C] ml-2">sortedd</span>
+              </h1>            
+            </div>
           <span
-            className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:left-1/2 after:top-full after:h-16 after:w-px after:bg-gradient-to-b after:from-white after:to-black after:content-['']">
+            className="relative max-w-[12ch] text-xs uppercase leading-tight opacity-40 after:absolute after:left-1/2 after:top-full after:h-16 after:w-px after:bg-gradient-to-b after:from-white after:to-black after:content-['']">   
             scroll down to see
           </span>
         </div>
@@ -41,14 +49,15 @@ const Skiper28 = () => {
               transformStyle: "preserve-3d",
               transform,
             }}
-            className="font-geist w-full max-w-4xl text-center text-6xl font-bold tracking-tighter text-[#82bf2c]">
-            Jatt seeweyan cho langheya chudail takkri jaani badi sohni bhoot
-            female takkri .. kehndi jatta .. oye jatta.... kehndi jatta .. metho
-            darke ho ja katha .. nai tan aah kar du ... nai tan waah kardu...
-            tenu ethe khade khade nu swah kardu ... jatt kehnda hor menu ki
-            chahida ... jatt kehnda hor menu ki chahida .. avein gallan-baatan
-            vich bohta sama na gva aaja chimbad ja ... mein keha chimbad ja .. .
-            aaja chimbad ja ... mein keha chimbad ja .. .
+            className="font-false w-full max-w-4xl text-center text-6xl font-bold tracking-tighter text-[#000000]">
+            Sortedd — your study life gets sorted,
+            No chaos, no stress — everything supported.
+            Notes, quizzes, flashcards — all assorted,
+            So your brain stays fresh, not over-exhausted.
+            Glow up your grades like you just got awarded,
+            Study smart, stay chill — that’s life with Sortedd.
+            .............................................................
+            
             <div
               className="absolute bottom-0 left-0 h-[60vh] w-full bg-gradient-to-b from-transparent to-white" />
           </motion.div>
