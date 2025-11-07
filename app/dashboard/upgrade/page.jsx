@@ -27,6 +27,9 @@ function Upgrade() {
     setUserDetail(result[0]);
   }
 
+  console.log(userDetail,"ye wala check kar");
+  
+
   // const OnCheckoutClick=async()=>{
   //   const result=await axios.post('/api/payment/checkout',{
   //     priceId:process.env.NEXT_PUBLIC_STRIPE_PRICE_ID_MONTHLY
