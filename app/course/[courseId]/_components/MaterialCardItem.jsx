@@ -156,6 +156,7 @@ import { RefreshCcw } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import Link from 'next/link';
+import { CometCard } from '@/components/ui/comet-card';
 
 function MaterialCardItem({ item, studyTypeContent, course, refreshData }) {
   const [loading, setLoading] = useState(false);
@@ -252,25 +253,28 @@ function MaterialCardItem({ item, studyTypeContent, course, refreshData }) {
   };
 
   return (
+    <CometCard rotateDepth={5} translateDepth={8} className={''}>
     <div
-      className={`border shadow-md rounded-lg p-4 flex flex-col items-center mt-4 ${
+      className={`border-1 border-black rounded-4xl p-4 flex flex-col items-center mt-4 hover:border-[#BCE94C] hover:border-3 ${
         !hasContent ? 'grayscale' : ''
       }`}
     >
-      {/* Status Badge */}
+      <div className='w-full flex justify-end pr-4 pt-4 border-'>
+        {/* Status Badge */}
       {!hasContent ? (
         <h2 className="p-1 px-2 bg-gray-500 text-white rounded-full text-[10px] mb-2">
           {loading ? 'Generating...' : 'Generate'}
         </h2>
       ) : (
-        <h2 className="p-1 px-2 bg-green-500 text-white rounded-full text-[10px] mb-2">
+        <h2 className="p-1 px-2 bg-[#BCE94C] rounded-full text-[10px] text-black mb-2 border border-black">
           Ready
         </h2>
       )}
+      </div>
 
-      <Image src={item.icon} alt={item.name} width={50} height={50} />
-      <h2 className="font-mono mt-2">{item.name}</h2>
-      <p className="text-gray-400 text-sm text-center mt-1">{item.desc}</p>
+      <Image src={item.icon} alt={item.name} width={96} height={96} />
+      <h2 className="font-mono font-medium text-2xl mt-2">{item.name}</h2>
+      <p className="text-[#586735] text-m text-center mt-4 mb-4">{item.desc}</p>
 
       {/* Action Button */}
       {!hasContent ? (
@@ -282,7 +286,7 @@ function MaterialCardItem({ item, studyTypeContent, course, refreshData }) {
         >
           {loading ? (
             <>
-              <RefreshCcw className="animate-spin mr-2" /> Generating...
+              <Spinner className='h-6 w-6'/> Generating...
             </>
           ) : (
             'Generate'
@@ -295,8 +299,9 @@ function MaterialCardItem({ item, studyTypeContent, course, refreshData }) {
           </Button>
         </Link>
       )}
-    </div>
+    </div></CometCard>
   );
 }
+
 
 export default MaterialCardItem;

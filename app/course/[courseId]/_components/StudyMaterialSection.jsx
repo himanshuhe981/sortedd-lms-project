@@ -12,7 +12,7 @@ function StudyMaterialSection({courseId,course}) {
         
             name:'Notes/Chapters',
             desc:'Read notes to prepare it',
-            icon:'/notes.png',
+            icon:'/book.svg',
             path:'/notes',
             type:'notes'
         
@@ -20,8 +20,8 @@ function StudyMaterialSection({courseId,course}) {
         {
         
             name:'Flashcard',
-            desc:'Flashcard help to remember the concepts',
-            icon:'/flashcard.png',
+            desc:'Lock in your concepts',
+            icon:'/cards.svg',
             path:'/flashcards',
             type:'flashcard'
         
@@ -29,7 +29,7 @@ function StudyMaterialSection({courseId,course}) {
         
             name:'Quiz',
             desc:'Great way to test your knowledge',
-            icon:'/quiz.png',
+            icon:'/Quiz.svg',
             path:'/quiz',
             type:'quiz'
         
@@ -37,7 +37,7 @@ function StudyMaterialSection({courseId,course}) {
         
             name:'Mindmap',
             desc:'Revise Like Pro',
-            icon:'/qa.png',
+            icon:'/mindmap.svg',
             path:'/mindmap',
             type:'mindmap'
         
@@ -64,9 +64,9 @@ function StudyMaterialSection({courseId,course}) {
 
   return (
     <div className='mt-4'>
-        <h2 className='font-medium text-xl'>Study Material</h2>
+        <h2 className='font-semibold text-2xl my-2'>Study Material</h2>
 
-        <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
+        <div className='grid grid-cols-2 md:grid-cols-4 gap-8'>
             {MaterialList.map((item,index)=>(
                 
                 <MaterialCardItem key={index}  item={item} studyTypeContent={studyTypeContent} course={course} refreshData={GetStudymaterial} > </MaterialCardItem>

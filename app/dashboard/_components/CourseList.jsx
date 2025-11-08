@@ -4,7 +4,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { useUser } from '@clerk/nextjs';
 import { eq } from 'drizzle-orm';
 import CourseCardItem from './CourseCardItem';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/stateful-button';
 import { RefreshCw } from 'lucide-react';
 import { CourseCountContext } from '@/app/_context/CourseCountContext';
 
@@ -32,14 +32,15 @@ function CourseList() {
     }
 
   return (
-    <div className='mt-10'>
-        <h2 className='font-semibold text-2xl flex justify-between items-center pr-4'>Your Courses
-            <Button variant={"otline"} className={'border'}
+    <div className='mt-10 mx-12'>
+        <h2 className='font-semibold text-2xl flex justify-between items-center pr-4 mb-6'>Your Courses
+
+
+            <Button onClick={GetCourseList} className={'bg-transparent text-lg text-black border-2 border-black'}> Refresh</Button>
             
-            onClick={GetCourseList}
-            > <RefreshCw></RefreshCw> Refresh</Button>
         </h2>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-4 mr-4 mb-4 gap-5'>
+        <hr className='mb-8 border-t-2 border-solid border-gray-400 '/>
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 mt-4 mr-4 mb-4 gap-12 '>
             {loading==false? couseList?.map((course,index)=>(
                 <CourseCardItem course={course} key={index}></CourseCardItem>
             ))

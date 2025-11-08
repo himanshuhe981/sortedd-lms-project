@@ -36,6 +36,7 @@ function Course() {
         <div className='' >
             {/* Course Intro */ }
             <CourseIntroCard course={course}></CourseIntroCard>
+            <hr className='mb-6 mt-8 border-t-2 border-dotted border-black'/>
             {/* study Materials list */ }
             <StudyMaterialSection courseId={courseId} course={course}></StudyMaterialSection>
             {/* chapter list */ }
