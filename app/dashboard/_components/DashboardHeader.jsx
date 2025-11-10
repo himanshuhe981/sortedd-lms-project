@@ -59,6 +59,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import Image from 'next/image'
 
 // Helper function to capitalize
 function capitalize(str) {
@@ -138,9 +139,12 @@ function DashboardHeader() {
       </Breadcrumb>
       
     </div>
+    
+    <Image src='LOGO_Sortedd.White_ai_1.svg' width={'120'} height={'150'} alt='Sortedd logo'></Image>
     <UserButton />
     </div>
   )
 }
 
 export default DashboardHeader
+
