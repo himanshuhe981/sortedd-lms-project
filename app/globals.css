@@ -320,3 +320,38 @@
     animation: marquee 15s linear infinite;
   }
 }
+
+/* --- Add this to your global.css --- */
+/* This will style all content inside your .prose article */
+
+@layer base {
+  .prose {
+    /* Set base text color to black */
+    --tw-prose-body: theme(colors.black);
+    --tw-prose-headings: theme(colors.black);
+    --tw-prose-lead: theme(colors.black);
+    --tw-prose-bold: theme(colors.black);
+    --tw-prose-counters: theme(colors.black);
+    --tw-prose-bullets: #BCE94C; /* Your theme color for bullets */
+    --tw-prose-quotes: theme(colors.black);
+  }
+
+  /* Style links to use your theme color */
+  .prose a {
+    color: #BCE94C;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+  .prose a:hover {
+    color: black;
+    background-color: #BCE94C;
+    text-decoration: none;
+  }
+
+  /* Style headings */
+  .prose h1,
+  .prose h2,
+  .prose h3 {
+    font-weight: 700;
+  }
+}

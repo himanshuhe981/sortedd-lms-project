@@ -1,50 +1,107 @@
+// import { CHAPTER_NOTES_TABLE, STUDY_TYPE_CONTENT_TABLE } from "@/configs/schema";
+// import { NextResponse } from "next/server";
+// import { db } from "@/configs/db";
+// import { eq } from "drizzle-orm";
+// import { and } from "drizzle-orm";
+
+// export async function POST(req){
+
+//     const {courseId,studyType}=await req.json();
+
+//     console.log("Received:", courseId, studyType); 
+
+//     if(studyType=='ALL'){
+
+//         const notes=await db.select().from(CHAPTER_NOTES_TABLE)
+//         .where(eq(CHAPTER_NOTES_TABLE?.courseId,courseId));
+
+//         // console.log("DB Query result:", notes);
+
+//         const contentList=await db.select().from(STUDY_TYPE_CONTENT_TABLE)
+//         .where(eq(STUDY_TYPE_CONTENT_TABLE?.courseId,courseId))
+
+//         const result={
+//             notes:notes,
+//             flashCard:contentList?.find(item=>item.type=='Flashcard'),
+//             quiz:contentList?.find(item=>item.type=='Quiz'),
+//             mindmap:contentList?.find(item=>item.type=='Mindmap'),
+//         }
+//         return NextResponse.json(result);
+//     }
+//     else if(studyType=='notes')
+//     {
+//         const notes=await db.select().from(CHAPTER_NOTES_TABLE)
+//         .where(eq(CHAPTER_NOTES_TABLE?.courseId,courseId));
+
+//         return NextResponse.json(notes);
+//     }
+//     else{
+
+//         const result=await db.select().from(STUDY_TYPE_CONTENT_TABLE)
+//         .where(and(eq(STUDY_TYPE_CONTENT_TABLE?.courseId,courseId),eq(STUDY_TYPE_CONTENT_TABLE.type,studyType)));
+      
+//         return NextResponse.json((result[0]));
+
+
+//     }
+
+// }
+
+//------gemini------------------
+
+
+// File: E:\LMS_Project\sorted\app\api\study-type\route.js
+
 import { CHAPTER_NOTES_TABLE, STUDY_TYPE_CONTENT_TABLE } from "@/configs/schema";
 import { NextResponse } from "next/server";
 import { db } from "@/configs/db";
-import { eq } from "drizzle-orm";
-import { and } from "drizzle-orm";
+import { eq, and, asc } from "drizzle-orm"; // 1. Import 'asc' for ordering
 
 export async function POST(req){
 
-    const {courseId,studyType}=await req.json();
+    const {courseId, studyType} = await req.json();
 
     console.log("Received:", courseId, studyType); 
 
-    if(studyType=='ALL'){
+    if (studyType == 'ALL') {
 
-        const notes=await db.select().from(CHAPTER_NOTES_TABLE)
-        .where(eq(CHAPTER_NOTES_TABLE?.courseId,courseId));
+        const notes = await db.select().from(CHAPTER_NOTES_TABLE)
+            // 2. Remove '?' and add 'orderBy'
+            .where(eq(CHAPTER_NOTES_TABLE.courseId, courseId))
+            .orderBy(asc(CHAPTER_NOTES_TABLE.chapterId));
 
-        // console.log("DB Query result:", notes);
+        const contentList = await db.select().from(STUDY_TYPE_CONTENT_TABLE)
+            // 3. Remove '?'
+            .where(eq(STUDY_TYPE_CONTENT_TABLE.courseId, courseId));
 
-        const contentList=await db.select().from(STUDY_TYPE_CONTENT_TABLE)
-        .where(eq(STUDY_TYPE_CONTENT_TABLE?.courseId,courseId))
-
-        const result={
-            notes:notes,
-            flashCard:contentList?.find(item=>item.type=='Flashcard'),
-            quiz:contentList?.find(item=>item.type=='Quiz'),
-            mindmap:contentList?.find(item=>item.type=='Mindmap'),
+        const result = {
+            notes: notes,
+            flashCard: contentList?.find(item => item.type == 'Flashcard'),
+            quiz: contentList?.find(item => item.type == 'Quiz'),
+            mindmap: contentList?.find(item => item.type == 'Mindmap'),
         }
         return NextResponse.json(result);
     }
-    else if(studyType=='notes')
+    else if (studyType == 'notes')
     {
-        const notes=await db.select().from(CHAPTER_NOTES_TABLE)
-        .where(eq(CHAPTER_NOTES_TABLE?.courseId,courseId));
+        const notes = await db.select().from(CHAPTER_NOTES_TABLE)
+            // 4. Remove '?' and add 'orderBy'
+            .where(eq(CHAPTER_NOTES_TABLE.courseId, courseId))
+            .orderBy(asc(CHAPTER_NOTES_TABLE.chapterId));
 
         return NextResponse.json(notes);
     }
-    else{
+    else {
 
-        const result=await db.select().from(STUDY_TYPE_CONTENT_TABLE)
-        .where(and(eq(STUDY_TYPE_CONTENT_TABLE?.courseId,courseId),eq(STUDY_TYPE_CONTENT_TABLE.type,studyType)));
+        const result = await db.select().from(STUDY_TYPE_CONTENT_TABLE)
+            // 5. Remove '?' from both
+            .where(and(
+                eq(STUDY_TYPE_CONTENT_TABLE.courseId, courseId),
+                eq(STUDY_TYPE_CONTENT_TABLE.type, studyType)
+            ));
       
         return NextResponse.json((result[0]));
-
-
     }
-
 }
 
 // -------------------------------------------------

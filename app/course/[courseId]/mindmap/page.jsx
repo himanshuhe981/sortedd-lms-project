@@ -551,6 +551,8 @@ import MindMapTree from "./_components/MindMapTree";
 import MindMapRadial from "./_components/MindMapRadial";
 import CheatCards from "./_components/CheatCards";
 import { exportMindmapPdf } from "./_components/exportPdf.js";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function MindMapPage() {
   const { courseId } = useParams();
@@ -561,6 +563,7 @@ export default function MindMapPage() {
   const [theme, setTheme] = useState("light"); // "light" | "neon"
   const [mode, setMode] = useState("radial");  // default radial
   const [isFull, setIsFull] = useState(false);
+  
 
   const pageRef = useRef(null);
 
@@ -690,6 +693,8 @@ setRaw(normalized);
           <CheatCards data={data} theme={theme} />
         </div>
       </div>
+      <Link href={`/course/${courseId}`}><Button variant={'outline'} className={' fixed left-28 bottom-10 z-50 border-2 border-black'}>Go back</Button></Link>
+    
     </div>
   );
 }

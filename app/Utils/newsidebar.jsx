@@ -4,6 +4,7 @@ import { Sidebar, SidebarBody, SidebarLink } from "../../components/ui/sidebar";
 import {
   IconArrowLeft,
   IconBrandTabler,
+  IconMoneybagPlus,
   IconSettings,
   IconUserBolt,
 } from "@tabler/icons-react";
@@ -12,9 +13,16 @@ import { cn } from "@/lib/utils";
 import WelcomeBanner from "../dashboard/_components/WelcomeBanner";
 import CourseList from "../dashboard/_components/CourseList";
 import DashboardHeader from "../dashboard/_components/DashboardHeader";
+import { Button } from "@/components/ui/button";
+import { LayoutDashboard } from "lucide-react";
+import { useContext } from "react";
+import { Premium } from "../dashboard/_components/Sidebar";
+
 
 
 export function SidebarDemo() {
+
+    
 //   const links = [
 //     {
 //       label: "Dashboard",
@@ -49,32 +57,33 @@ export function SidebarDemo() {
 
     const links=[
         {
-            label: 'Dashboard',
+            label: 'DASHBOARD',
             // icon: LayoutDashboard,
             icon: (
-        <IconBrandTabler className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+              <LayoutDashboard className=" h-6 w-6 shrink-0  text-[#BCE94C]"></LayoutDashboard>
+      
       ),
             href: '/dashboard'
         },
         {
-            label: 'Upgrade',
+            label: 'UPGRADE',
             // icon: Shield,
                     icon: (
-        <IconBrandTabler className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        <IconMoneybagPlus className=" h-6 w-6 shrink-0  text-[#BCE94C]" />
       ),
             href: '/dashboard/upgrade'
         },
         {
-            label: 'Profile',
+            label: 'LOGOUT',
             // icon: UserCircle,
                     icon: (
-        <IconBrandTabler className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        <IconArrowLeft className="h-6 w-6 shrink-0 text-[#BCE94C]" />
       ),
             href: '/dashboard/profile'
         },
     ];
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   return (
     // <div
     //   className={cn(
@@ -85,57 +94,50 @@ export function SidebarDemo() {
  <div
     className="h-full w-fit">
 
+      
+
       <Sidebar open={open} setOpen={setOpen}>
+        {/* {open?setOpen(true):null} */}
         <SidebarBody className="justify-between gap-10">
-          <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
+          <div className="flex flex-1 flex-col  overflow-x-hidden overflow-y-auto ">
             {open ? <Logo /> : <LogoIcon />}
-            <div className="mt-8 flex flex-col gap-2">
+            <div className="mt-24 flex flex-col gap-0 hover:text-[#BCE94C]">
               {links.map((link, idx) => (
-                <SidebarLink key={idx} link={link} />
+                <div key={idx}>
+                  <SidebarLink  link={link} className={" text-4xl font-medium"} />
+                {/* {open?<hr  className="opacity-40 mt-2"></hr>:null} */}
+                </div>
               ))}
+              <div >
+                
+                  {open?<SidebarBody className="justify-between gap-10"><Premium></Premium></SidebarBody>:null}
+                
+              
             </div>
+              </div>
           </div>
-          <div>
-            <SidebarLink
-              link={{
-                label: "Manu Arora",
-                href: "#",
-                icon: (
-                  <img
-                    src="https://assets.aceternity.com/manu.png"
-                    className="h-7 w-7 shrink-0 rounded-full"
-                    width={50}
-                    height={50}
-                    alt="Avatar" />
-                ),
-              }} />
-          </div>
+
+          
         </SidebarBody>
       </Sidebar>
-      {/* <Dashboard /> */}
      
     </div>
   );
 }
 export const Logo = () => {
   return (
-    <a
-      href="#"
-      className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black">
-      <div
-        className="h-5 w-6 shrink-0 rounded-tl-lg rounded-tr-sm rounded-br-lg rounded-bl-sm bg-black dark:bg-white" />
-        <img
-        src="/LOGO_Sortedd.White_ai_1.svg"
-        alt="Logo"
-        className="h-6 w-auto"
-      />
+    
       <motion.span
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="font-medium whitespace-pre text-black dark:text-white">
-        Acet Labs
+        className="font-medium whitespace-pre text-black dark:text-white mt-8   ">
+          {/* <img
+        src="/LOGO_Sortedd.White_ai_1.svg"
+        alt="Logo"
+        className="h w-full"
+          /> */}
       </motion.span>
-    </a>
+   
   );
 };
 export const LogoIcon = () => {
@@ -144,7 +146,7 @@ export const LogoIcon = () => {
       href="#"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black">
       <div
-        className="h-5 w-6 shrink-0 rounded-tl-lg rounded-tr-sm rounded-br-lg rounded-bl-sm bg-black dark:bg-white" />
+        className="h-5 w-6   shrink-0 rounded-tl-lg rounded-tr-sm rounded-br-lg rounded-bl-sm bg-black dark:bg-white" />
     </a>
   );
 };
@@ -181,3 +183,7 @@ const Dashboard = () => {
     </div>
   );
 };
+
+
+
+ 

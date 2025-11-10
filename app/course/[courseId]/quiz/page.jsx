@@ -213,6 +213,9 @@ import QuizProgress from './_components/QuizProgress';
 import QuizNavigation from './_components/QuizNavigation';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+
 
 function Quiz() {
   const { courseId } = useParams();
@@ -323,6 +326,8 @@ function Quiz() {
           setStepCount={setStepCount}
         />
       )}
+    <Link href={`/course/${courseId}`}><Button variant={'outline'} className={' fixed left-40 bottom-10 z-50 border-2 border-black'}>Go back</Button></Link>
+    
     </div>
   );
 }

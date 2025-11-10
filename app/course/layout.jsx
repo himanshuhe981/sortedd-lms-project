@@ -24,7 +24,7 @@ function CourseViewlayout({children}) {
         <DashboardHeader></DashboardHeader>
 
         {/* 2. Modified this container */}
-        <div className='relative mx-10 md:mx-36 lg:mt-10 bg-white overflow-hidden'>
+        <div className='relative mx-10 md:mx-36 lg:mt-10 bg-white '>
           
             {/* 3. Added Dotted background layer */}
             <div

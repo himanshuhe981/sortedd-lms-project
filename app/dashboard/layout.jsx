@@ -39,10 +39,33 @@ import React, { useState } from 'react'
 import { CourseCountContext } from '../_context/CourseCountContext'
 import { SidebarDemo } from '../Utils/newsidebar'
 import { cn } from '@/lib/utils'; // This is needed for the background styles
+import { useEffect } from 'react';
+import { useUser } from '@clerk/nextjs';
+import axios from 'axios'
+
+
 
 function DashboardLayout({ children }) {
 
   const [totalCourse, setTotalCourse] = useState(0);
+   const {user}=useUser();
+  useEffect(() => {
+  if (!user) return;
+  fetchCourseCount();
+}, [user]);
+
+const fetchCourseCount = async () => {
+  try {
+    const result = await axios.post('/api/courses', {
+      createdBy: user?.primaryEmailAddress?.emailAddress
+    });
+    setTotalCourse(result.data.result?.length ?? 0);
+    console.log("TC",totalCourse);
+  } catch (e) {
+    console.log(e);
+  }
+};
+
 
   return (
     <CourseCountContext.Provider value={{ totalCourse, setTotalCourse }}>
@@ -50,6 +73,7 @@ function DashboardLayout({ children }) {
         <div className="relative z-10 flex w-full h-full">
 
           <SidebarDemo />
+          
           
           {/* MODIFIED CHILDREN CONTAINER:
             1. Added 'relative' to make it a positioning context.

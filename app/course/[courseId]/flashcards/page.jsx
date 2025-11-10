@@ -10,6 +10,9 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+
 
 function Flashcards() {
 
@@ -61,6 +64,9 @@ function Flashcards() {
                 <CarouselPrevious />
                 <CarouselNext />
             </Carousel>
+            <div className='w-full flex justify-end'>
+                <Link href={`/course/${courseId}`}><Button variant={'outline'} className={' fixed left-40 bottom-10 z-50 border-2 border-black'}>Go back</Button></Link>
+            </div>
             
         </div>
     </div>
