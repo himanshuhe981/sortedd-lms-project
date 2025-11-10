@@ -104,7 +104,7 @@ function DashboardHeader() {
   }
 
   return (
-    <div className='flex justify-between pl-12 pt-4 pb-4 pr-12 mt-8 ml-24 mr-16'>
+    <div className='flex justify-between pl-12 pt-4 pb-4 pr-12 mt-8 ml-24 mr-16 items-center'>
       <div className=' '>
       <Breadcrumb >
         <BreadcrumbList className={'text-xl font-medium '}>
@@ -140,8 +140,10 @@ function DashboardHeader() {
       
     </div>
     
-    <Image src='LOGO_Sortedd.White_ai_1.svg' width={'120'} height={'150'} alt='Sortedd logo'></Image>
+    <div className='flex gap-12'>
+      <Image src='/sortedd_logo.svg' width={'120'} height={'150'} alt='Sortedd logo'></Image>
     <UserButton />
+    </div>
     </div>
   )
 }
