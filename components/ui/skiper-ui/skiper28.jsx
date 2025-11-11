@@ -68,19 +68,19 @@
 //               <div className="mt-8">
 //                         Ai Crafted Courses.
 //                       </div>
-//                       <div className="text-[#8ebc1b] w-full flex justify-end">
+//                       <div className="text-[#8ebc1b] w-full flex justify-center">
 //                        ~ Deep, Instant Notes.
 //                       </div>
 //                       <div>
 //                         Smart, Fast Quizzes.
 //                       </div>
-//                       <div className="text-[#8ebc1b] w-full flex justify-end">
+//                       <div className="text-[#8ebc1b] w-full flex justify-center">
 //                         ~AI-Powered Flashcards.
 //                       </div>
 //                       <div>
 //                         Clear, Visual Mindmaps.
 //                       </div>
-//                       <div className="text-[#8ebc1b] w-full flex justify-end">
+//                       <div className="text-[#8ebc1b] w-full flex justify-center">
 //                        ~ Fast, Smart Cheatcards.
 //                       </div>
 //                       <div className="text-6xl lg:text-8xl w-full flex justify-center">
@@ -181,25 +181,25 @@ const Skiper28 = () => {
             transformStyle: "preserve-3d",
             transform,
           }}
-          className="font-false w-full max-w-4xl text-center text-6xl font-bold tracking-tighter text-[#000000]"
+          className="font-false w-full max-w-4xl text-center lg:text-6xl text-xl lg:font-bold font-semibold tracking-tighter text-[#000000] mx-18"
         >
-          <div className="lg:text-7xl flex flex-col items-start text-6xl">
+          <div className="lg:text-7xl flex flex-col items-start text-6xl w-full px-12">
             <div className="mt-8">
               Ai Crafted Courses.
             </div>
-            <div className="text-[#8ebc1b] w-full flex justify-end">
+            <div className="text-[#8ebc1b] w-full flex justify-center">
               ~ Deep, Instant Notes.
             </div>
             <div>
               Smart, Fast Quizzes.
             </div>
-            <div className="text-[#8ebc1b] w-full flex justify-end">
+            <div className="text-[#8ebc1b] w-full flex justify-center">
               ~AI-Powered Flashcards.
             </div>
             <div>
               Clear, Visual Mindmaps.
             </div>
-            <div className="text-[#8ebc1b] w-full flex justify-end">
+            <div className="text-[#8ebc1b] w-full flex justify-center">
               ~ Fast, Smart Cheatcards.
             </div>
             <div className="text-6xl lg:text-8xl w-full flex justify-center">
@@ -216,11 +216,11 @@ const Skiper28 = () => {
             </div>
           </div>
 
-          <div className="absolute bottom-48 left-0 h-[60vh] w-full bg-linear-to-b from-transparent to-white-100 border-t-0 border border-gray-200 shadow-lg" />
+          <div className="absolute bottom-48 left-0 h-[60vh] lg:w-full bg-linear-to-b from-transparent to-white-100 border-t-0 border border-gray-200 shadow-lg " />
         </motion.div>
       </div>
     </div>
   );
 };
 
-export { Skiper28 };
+

@@ -100,37 +100,80 @@
 
 //-----------------------
 
+// import React from 'react';
+// import FlowingMenu from '@/components/FlowingMenu'; // Make sure this path is correct
+
+// function ChaptersList({ course }) {
+
+//   const CHAPTERS = course?.courseLayout?.chapters || [];
+
+//   const flowingMenuItems = CHAPTERS.map((chapter) => {
+    
+//     // --- CHANGE HERE ---
+//     // This regex removes any leading symbols/emojis
+//     // It looks for one or more characters at the start (^) that are NOT
+//     // a word character (\w) or whitespace (\s), and replaces them with nothing.
+//     const cleanedTitle = chapter.title.replace(/^[^\w\s]+/, '').trim();
+
+//     return {
+//       link: '#', // You can change this
+//       text: cleanedTitle, // Use the cleaned title
+//       summary: chapter.summary 
+//     };
+//   });
+
+//   return (
+//     <div className='mt-4'>
+//       <h2 className='font-semibold text-2xl my-2'>Chapters</h2>
+      
+//       <div className='mt-4 shadow-md rounded-lg' style={{ height: '600px', position: 'relative' }}>
+//         {CHAPTERS.length > 0 ? (
+//           <FlowingMenu items={flowingMenuItems} />
+//         ) : (
+//           <p className="text-center p-10">No chapters found for this course.</p>
+//         )}
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default ChaptersList;
+
+//--responsive version-------------------
+
 import React from 'react';
-import FlowingMenu from '@/components/FlowingMenu'; // Make sure this path is correct
+import FlowingMenu from '@/components/FlowingMenu';
 
 function ChaptersList({ course }) {
-
   const CHAPTERS = course?.courseLayout?.chapters || [];
 
   const flowingMenuItems = CHAPTERS.map((chapter) => {
-    
-    // --- CHANGE HERE ---
-    // This regex removes any leading symbols/emojis
-    // It looks for one or more characters at the start (^) that are NOT
-    // a word character (\w) or whitespace (\s), and replaces them with nothing.
     const cleanedTitle = chapter.title.replace(/^[^\w\s]+/, '').trim();
-
+    
     return {
-      link: '#', // You can change this
-      text: cleanedTitle, // Use the cleaned title
+      link: '#',
+      text: cleanedTitle,
       summary: chapter.summary 
     };
   });
 
   return (
-    <div className='mt-4'>
-      <h2 className='font-semibold text-2xl my-2'>Chapters</h2>
+    <div className='mt-6 lg:mt-8 mx-4 sm:mx-6 lg:mx-8 xl:mx-12'>
+      <h2 className='font-semibold text-xl sm:text-2xl lg:text-3xl my-3 sm:my-4'>Chapters</h2>
       
-      <div className='mt-4 shadow-md rounded-lg' style={{ height: '600px', position: 'relative' }}>
+      <div className='mt-4 rounded-lg overflow-hidden border border-[#BCE94C] shadow-lg'
+           style={{ 
+             height: '60vh',
+             minHeight: '400px',
+             maxHeight: '600px',
+             position: 'relative'
+           }}>
         {CHAPTERS.length > 0 ? (
           <FlowingMenu items={flowingMenuItems} />
         ) : (
-          <p className="text-center p-10">No chapters found for this course.</p>
+          <div className="flex items-center justify-center h-full">
+            <p className="text-center p-10 text-gray-500 text-lg">No chapters found for this course.</p>
+          </div>
         )}
       </div>
     </div>

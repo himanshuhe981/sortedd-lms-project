@@ -123,3 +123,4 @@ const fetchCourseCount = async () => {
 }
 
 export default DashboardLayout
+

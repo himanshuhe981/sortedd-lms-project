@@ -5,6 +5,7 @@ import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect
 import Footer from "@/components/ui/my_componets/footer";
 import ReactLenis from "lenis/react";
 import { BackgroundRippleEffectDemo } from "./Utils/rippleBackground";
+import { MagicScrollReveal } from "@/components/magicScroll";
 
 export default function Home() {
   return (
@@ -14,7 +15,8 @@ export default function Home() {
       <BackgroundRippleEffectDemo></BackgroundRippleEffectDemo>
         <ReactLenis root>
         <NavbarDemo />
-        <Skiper28 />
+        {/* <Skiper28 /> */}
+        <MagicScrollReveal></MagicScrollReveal>
         <Footer />
       </ReactLenis>
     </div>

@@ -3,8 +3,8 @@ import React, { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const BackgroundRippleEffect = ({
-  rows = 15,
-  cols = 40,
+  rows = 8,
+  cols = 27,
   cellSize = 56
 }) => {
   const [clickedCell, setClickedCell] = useState(null);
@@ -102,7 +102,3 @@ const DivGrid = ({
     </div>
   );
 };
-
-
-
-
