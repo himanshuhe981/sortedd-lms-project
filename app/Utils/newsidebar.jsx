@@ -362,7 +362,7 @@ export function SidebarDemo() {
                       <button
                         key={idx}
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-4 p-4 text-white hover:bg-[#BCE94C] hover:text-black rounded-lg transition-colors text-lg font-medium"
+                        className="w-full flex items-center gap-4 p-4 text-white hover:text-[#BCE94C]  rounded-lg transition-colors text-lg font-medium"
                       >
                         {link.icon}
                         {link.label}
@@ -375,7 +375,7 @@ export function SidebarDemo() {
                       key={idx}
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-4 p-4 text-white hover:bg-[#BCE94C] hover:text-black rounded-lg transition-colors text-lg font-medium"
+                      className="flex items-center gap-4 p-4 text-white hover:text-[#BCE94C]  rounded-lg transition-colors text-lg font-medium"
                     >
                       {link.icon}
                       {link.label}
@@ -385,7 +385,7 @@ export function SidebarDemo() {
               </div>
 
               {/* Premium Section in Mobile */}
-              <div className="mt-8 p-4 border border-[#BCE94C] rounded-lg">
+              <div className="mt-4 text-white border border-[#BCE94C] rounded-lg">
                 <Premium />
               </div>
             </div>
@@ -408,14 +408,14 @@ export function SidebarDemo() {
                         onClick={handleLogout}
                         className="cursor-pointer"
                       >
-                        <SidebarLink link={link} className="text-xl font-medium hover:text-[#BCE94C]" />
+                        <SidebarLink link={link} className="text-4xl font-medium hover:text-[#BCE94C]" />
                       </div>
                     );
                   }
                   
                   return (
                     <div key={idx}>
-                      <SidebarLink link={link} className="text-xl font-medium hover:text-[#BCE94C]" />
+                      <SidebarLink link={link} className="text-4xl font-medium hover:text-[#BCE94C]" />
                     </div>
                   );
                 })}
@@ -442,7 +442,7 @@ export const Logo = () => {
       animate={{ opacity: 1 }}
       className="font-medium whitespace-pre text-white mt-8"
     >
-      sortedd
+      <span></span>
     </motion.span>
   );
 };
@@ -450,8 +450,8 @@ export const Logo = () => {
 export const LogoIcon = () => {
   return (
     <div className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-white">
-      <div className="h-8 w-8 shrink-0 rounded-lg bg-[#BCE94C] flex items-center justify-center">
-        <span className="text-black font-bold text-sm">S</span>
+      <div className="h-8 w-8 rotate-270 shrink-0 rounded-lg bg-transparent flex items-center justify-center ">
+        <span className="text-white opacity-20 font-semibold text-3xl"></span>
       </div>
     </div>
   );

@@ -119,12 +119,13 @@ Example format:
 ]
 `;
   } else if (type === "Quiz") {
+
     PROMPT = `
 You are a quiz generator for students.
 
-Generate a JSON OBJECT representing a quiz on the following topics or chapters: "${chapters}".
+Generate a SINGLE JSON OBJECT representing a quiz on the following topics or chapters: "${chapters}".
 
-Each quiz must include:
+The quiz must include:
   - "quizTitle": a clear and concise title summarizing the topic.
   - "questions": an array of exactly 10 question objects.
 
@@ -133,12 +134,14 @@ Each question object must have:
   - "options": an array of 4 plausible answer options (strings).
   - "answer": the correct option (must match one of the options exactly).
 
-Guidelines:
-- Only return valid JSON (no markdown, no comments, no explanation text).
-- Avoid numbering, emojis, or decorative text.
-- Ensure all options are distinct and related to the topic.
-- Keep question wording precise and academically sound.
-- Answers should be factual and unambiguous.
+CRITICAL REQUIREMENTS:
+- Return ONLY a SINGLE JSON OBJECT, not an array of quizzes
+- The output must start with { and end with }
+- "questions" must contain exactly 10 items
+- No markdown, no comments, no explanation text
+- Avoid numbering, emojis, or decorative text
+- Ensure all options are distinct and related to the topic
+- Answers should be factual and unambiguous
 
 Example format:
 {
@@ -153,20 +156,59 @@ Example format:
         "To compile TypeScript files"
       ],
       "answer": "To manage page and layout structure"
-    },
-    {
-      "question": "Which directory does the App Router use for defining routes?",
-      "options": [
-        "src/pages",
-        "src/routes",
-        "app/",
-        "router/"
-      ],
-      "answer": "app/"
     }
   ]
 }
 `;
+
+//     PROMPT = `
+// You are a quiz generator for students.
+
+// Generate a JSON OBJECT representing a quiz on the following topics or chapters: "${chapters}".
+
+// Each quiz must include:
+//   - "quizTitle": a clear and concise title summarizing the topic.
+//   - "questions": an array of exactly 10 question objects.
+
+// Each question object must have:
+//   - "question": a short, clear question (multiple-choice style).
+//   - "options": an array of 4 plausible answer options (strings).
+//   - "answer": the correct option (must match one of the options exactly).
+
+// Guidelines:
+// - Only return valid JSON (no markdown, no comments, no explanation text).
+// - Avoid numbering, emojis, or decorative text.
+// - Ensure all options are distinct and related to the topic.
+// - Keep question wording precise and academically sound.
+// - Answers should be factual and unambiguous.
+
+// Example format:
+// {
+//   "quizTitle": "Foundations of Next.js Routing",
+//   "questions": [
+//     {
+//       "question": "What is the purpose of the App Router in Next.js?",
+//       "options": [
+//         "To handle static asset optimization",
+//         "To define server-side rendering logic",
+//         "To manage page and layout structure",
+//         "To compile TypeScript files"
+//       ],
+//       "answer": "To manage page and layout structure"
+//     },
+//     {
+//       "question": "Which directory does the App Router use for defining routes?",
+//       "options": [
+//         "src/pages",
+//         "src/routes",
+//         "app/",
+//         "router/"
+//       ],
+//       "answer": "app/"
+//     }
+//   ]
+// }
+// `;
 
   } else if(type === "Mindmap"){
 

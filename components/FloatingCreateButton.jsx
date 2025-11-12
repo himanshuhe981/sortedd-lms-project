@@ -42,7 +42,7 @@ function FloatingCreateButton({ onClick }) {
   const textClasses = `
     font-medium
     whitespace-nowrap
-    pl-2 /* Reduced padding from pl-3 to pl-2 */
+    
     
     /* Animation classes */
     max-w-0

@@ -89,6 +89,7 @@ import { Loader, ArrowLeft, ArrowRight, Rocket } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 function Create() {
   
@@ -209,8 +210,17 @@ function Create() {
             )}
           </div>
 
-          <div className="flex-1 flex justify-end">
+          <div className="flex-1 flex justify-end ">
             {step === 0 ? (
+              <div className='flex w-full max-w-2xl justify-end gap-4 items-center mt-12'>
+                <Link href={'../dashboard'}><Button 
+                variant="outline" 
+                
+                className="border-2 border-black text-black hover:border-[#BCE94C] hover:text-[#BCE94C] "
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                
+              </Button></Link>
               <Button 
                 onClick={()=>setStep(step+1)}
                 disabled={!canProceed}
@@ -219,6 +229,7 @@ function Create() {
                 Continue
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
+              </div>
             ) : (
               <Button 
                 onClick={GenerateCourseOutline} 

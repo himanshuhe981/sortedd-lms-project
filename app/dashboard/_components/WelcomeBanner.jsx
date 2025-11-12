@@ -77,7 +77,7 @@ function WelcomeBanner() {
             <div className="min-h-[60px] sm:min-h-[80px] md:min-h-[100px] lg:min-h-[120px] flex items-center">
                 <TextType 
                     text={textSequences}
-                    typingSpeed={isMobile ? 60 : 80}
+                    typingSpeed={isMobile ? 80 : 80}
                     pauseDuration={isMobile ? 1000 : 1200}
                     showCursor={true}
                     cursorCharacter="|"

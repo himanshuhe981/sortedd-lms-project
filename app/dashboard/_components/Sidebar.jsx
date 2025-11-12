@@ -342,8 +342,8 @@ export function Premium() {
     <div className='absolute bottom-10 left-0 w-full'>
 
       {showPremiumFeatures ? (
-        <div className='bg-[#BCE94C] h-16 flex items-center'>
-          <h2 className='mb-2 text-black text-3xl pl-8 font-medium'>Premium Member</h2>
+        <div className='bg-[#BCE94C] h-16 flex items-center absolute bottom-10 left-0 w-full '>
+          <h2 className='mb- text-black text-3xl pl-8 font-medium'>Premium Member</h2>
         </div>
       ) : (
         <div className='absolute bottom-10 left-4 w-74 ml-4'>
